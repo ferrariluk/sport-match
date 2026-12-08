@@ -1,0 +1,65 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPORT MATCH Alpha</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f3;color:#142c29;font:16px system-ui}main{max-width:680px;margin:auto;padding:24px 18px}header{font-weight:900;letter-spacing:2px;margin-bottom:32px}small{color:#52716b}h1{font-size:clamp(30px,7vw,48px);line-height:1.05}h2{line-height:1.35}section{background:white;border-radius:22px;padding:24px;margin:16px 0;box-shadow:0 5px 25px #163c2810}button{font:inherit;font-weight:650;border:0;border-radius:12px;padding:14px;background:#087d68;color:white;cursor:pointer}button:disabled{opacity:.35}button.secondary{background:#e5efeb;color:#17443a}.choices{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.choices button{background:#e5efeb;color:#17443a;font-size:22px;padding:14px 0}.choices button.active{background:#087d68;color:white}.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}progress{width:100%;accent-color:#087d68;height:12px}.bar{height:8px;background:#e5efeb;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#087d68}.score{float:right;color:#087d68;font-weight:800}select,textarea{width:100%;padding:12px;border:1px solid #b6cbc4;border-radius:10px;font:inherit}p{line-height:1.55}.muted{font-size:13px;color:#52716b}button:focus-visible{outline:3px solid orange}footer{font-size:12px;color:#52716b;margin-top:24px}</style><main><header>SPORT<span style="color:#087d68"> MATCH</span> <small>ALPHA 0.1</small></header><div id="app"></div><footer>Prototipo sperimentale · Non misura talento, salute o idoneità sportiva.</footer></main><script>
+const dims=['Socialità','Competizione','Imparare e migliorare','Adrenalina','Forza e potenza','Resistenza','Velocità e reattività','Controllo del corpo','Acqua','Natura e outdoor','Contatto fisico','Espressività','Precisione e concentrazione','Avventura e scoperta','Autonomia e libertà','Squadra'];
+const blocks=[
+`parlare con persone che conosci poco?|ti diverti quando fai un'attività insieme ad altre persone?|stare in un gruppo dove si parla e si scherza?|ti piacerebbe conoscere nuove persone attraverso un'attività?|fermarti a parlare e stare insieme agli altri anche dopo aver finito un'attività?`,
+`cercare di arrivare primo quando fai una sfida?|!Se perdi una sfida per poco, quanto ti viene voglia di riprovarci?|ti soddisfa riuscire a battere qualcuno che consideri forte?|sfidare qualcuno che ha capacità simili alle tue?|ti interessa sapere come sei andato rispetto agli altri dopo una gara o una sfida?`,
+`imparare un modo nuovo per fare qualcosa che prima non sapevi fare?|ti dà soddisfazione riuscire a fare qualcosa che prima non sapevi fare?|ti incuriosisce imparare qualcosa che non sai ancora fare?|ripetere qualcosa per riuscire a farla sempre meglio?|scoprire come funziona qualcosa che all'inizio non sai fare?`,
+`sentire quella forte emozione che ti fa battere il cuore?|fare qualcosa che ti dà una forte emozione e un po' di brivido?|ti attira fare qualcosa di rischioso, sapendo di poterlo fare in sicurezza?|provare quella sensazione di tensione poco prima di fare qualcosa di emozionante?|affrontare una situazione che ti mette alla prova sul piano del coraggio?`,
+`usare molta forza quando devi spingere qualcosa?|fare qualcosa che richiede un grande sforzo fisico?|fare movimenti che richiedono molta forza?|sentire i muscoli lavorare intensamente mentre fai qualcosa?|usare il tuo corpo per superare un ostacolo che richiede forza?`,
+`continuare a fare un'attività per molto tempo?|fare un'attività in cui puoi mantenere il tuo ritmo per molto tempo?|continuare a muoverti per diversi minuti mantenendo uno sforzo regolare?|dedicare molto tempo a un'attività senza fermarti spesso?|ti dà soddisfazione arrivare alla fine di un'attività che è durata a lungo?`,
+`dover reagire subito quando succede qualcosa all'improvviso?|fare qualcosa il più velocemente possibile?|ti diverte dover cambiare rapidamente direzione?|quando durante un'attività devi cambiare rapidamente quello che stai facendo?|dover decidere rapidamente cosa fare?`,
+`mantenere l'equilibrio mentre ti muovi?|fare movimenti lenti e controllati?|muoverti facendo attenzione alla posizione del tuo corpo?|cambiare il modo in cui ti muovi quando cambia quello che hai intorno?|fare movimenti fluidi e controllati?`,
+`fare il bagno al mare, al lago o in piscina?|muoverti nell'acqua?|tuffarti in acqua?|galleggiare e lasciarti sostenere dall'acqua?|sentire l'acqua intorno a te mentre ti muovi?`,
+`passare del tempo all'aperto?|stare in mezzo alla natura?|stare in luoghi naturali come boschi, prati o montagne?|stare in posti lontani dal rumore e dal traffico?|stare all'aperto anche quando il tempo cambia?`,
+`quando durante un'attività capita di avere un contatto fisico con un'altra persona?|quando durante un gioco può capitare di scontrarti con qualcuno?|usare il corpo per farti spazio quando sei in mezzo ad altre persone?|quando durante un'attività il contatto fisico con un'altra persona fa parte del gioco?|fare un'attività in cui il contatto fisico con altre persone è frequente?`,
+`muoverti seguendo una musica?|usare il corpo per esprimere quello che senti?|seguire il ritmo di una musica usando movimenti diversi?|inventare un modo personale di muoverti?|usare un movimento per far capire agli altri come ti senti?`,
+`fare qualcosa prestando attenzione ai piccoli dettagli?|fare qualcosa che richiede molta attenzione?|accorgerti dei piccoli dettagli mentre fai qualcosa?|cercare di fare qualcosa nel modo più preciso possibile?|concentrarti su una cosa senza distrarti?`,
+`visitare un posto che non conosci?|fare qualcosa senza sapere esattamente cosa succederà?|trovare qualcosa di interessante mentre stai esplorando un posto?|provare esperienze completamente nuove?|cambiare attività e fare cose diverse durante la stessa giornata?`,
+`poter scegliere tu come svolgere un'attività?|poter decidere tu quanto tempo dedicare a qualcosa?|poter cambiare programma mentre stai facendo qualcosa?|poter scegliere tra diversi modi per arrivare allo stesso risultato?|poter decidere tu quando rallentare o accelerare mentre fai un'attività?`,
+`lavorare insieme ad altre persone per raggiungere un obiettivo?|avere un compito preciso all'interno di un gruppo?|aiutare gli altri quando state cercando di raggiungere lo stesso risultato?|sapere che gli altri contano sul tuo contributo?|decidere insieme agli altri come affrontare una sfida?`];
+const questions=blocks.flatMap((b,d)=>b.split('|').map((q,i)=>({id:d*5+i,d,q:q.startsWith('!')?q.slice(1):q.startsWith('ti ')?'Quanto '+q:'Quanto ti piace '+q})));
+const raw=`Calcio|5543345413324125
+Basket|5543345412324125
+Rugby|5544544313513125
+Pallavolo|5543235411224125
+Tennis|3553235412125121
+Padel|4543234412124134
+Atletica - Sprint|3443515411124121
+Running|2322152214112351
+Trail Running|3333253415112451
+Nuoto|2342352515113131
+Canottaggio|4442453514114135
+Surf|3255334555133541
+SUP|3242232555113451
+Vela|4343232455114544
+Arrampicata|4354422515114542
+Trekking|3122251215112552
+MTB|3344354515113451
+Skateboard|4254334512134451
+Snowboard|4354334515133451
+Sci alpino|4344335515113341
+Boxe|3554445411514121
+Kickboxing|3554445411514121
+MMA|3554545411514121
+Judo|4554344511514121
+Karate|4453334511425121
+Taekwondo|4454335511424121
+Aikido|4252232511425122
+Brazilian Jiu-Jitsu|4554343511514121
+Ginnastica artistica|4354434511145122
+Danza|4252333511254133
+Tiro con l'arco|3442211312115131`;
+const sports=raw.split('\n').map((r,i)=>{let [name,v]=r.split('|');return {id:'S'+String(i+1).padStart(3,'0'),name,v:[...v].map(Number)}});
+// Correct explicit environment anchors and distinguish combat disciplines.
+const edits={Nuoto:{8:5,9:2},Canottaggio:{8:5,9:4},SUP:{8:5,9:5},Vela:{8:5,9:5},Arrampicata:{8:1,9:4},'Trail Running':{8:1},'Ginnastica artistica':{11:4},Kickboxing:{7:5,4:3},MMA:{7:5,4:5,3:5},Danza:{11:5}};for(const s of sports)for(const [k,v] of Object.entries(edits[s.name]||{}))s.v[k]=v;
+const app=document.getElementById('app');let order=[],answers=Array(80).fill(null),pos=0,feedback={};const labels=['Per niente','Poco','Abbastanza','Molto','Tantissimo'];
+function home(){app.innerHTML=`<section><small>ORIENTAMENTO SPORTIVO GRATUITO</small><h1>Scopri lo sport che fa per te.</h1><p>Non serve essere sportivi. Rispondi pensando a quello che ti piace, anche fuori dallo sport.</p><p>80 domande · 31 discipline · circa 8–12 minuti</p><button onclick="start()">Inizia il test →</button></section><p class="muted">Le risposte restano in questa pagina. Nessun dato viene inviato automaticamente. Il feedback può essere esportato e condiviso volontariamente.</p>`}
+function start(){answers.fill(null);feedback={};order=questions.map(q=>q.id);for(let i=79;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;show()}
+function show(){let id=order[pos],q=questions[id];app.innerHTML=`<small>DOMANDA ${pos+1} DI 80 · ${answers.filter(x=>x!==null).length} risposte</small><progress max="80" value="${answers.filter(x=>x!==null).length}"></progress><section><h2>${q.q}</h2><div class="choices">${labels.map((l,i)=>`<button aria-label="${l}" aria-pressed="${answers[id]===i+1}" class="${answers[id]===i+1?'active':''}" onclick="pick(${i+1})">${i+1}</button>`).join('')}</div><div style="display:flex;justify-content:space-between;margin-top:8px"><small>Per niente</small><small>Tantissimo</small></div><p aria-live="polite">${answers[id]?labels[answers[id]-1]:'Scegli una risposta'}</p><div class="nav"><button class="secondary" onclick="back()" ${pos===0?'disabled':''}>Indietro</button><button onclick="next()" ${answers[id]===null?'disabled':''}>${pos===79?'Risultati':'Avanti →'}</button></div></section>`}
+function pick(v){answers[order[pos]]=v;show()}function back(){if(pos>0){pos--;show()}}function next(){if(answers[order[pos]]===null)return;if(pos<79){pos++;show()}else results()}
+function profile(a){return dims.map((_,d)=>a.slice(d*5,d*5+5).reduce((x,y)=>x+y,0)/5)}function rank(p){return sports.map(s=>({...s,score:100*(1-s.v.reduce((sum,v,i)=>sum+Math.abs(v-p[i]),0)/64)})).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id))}
+function results(){if(answers.some(x=>x===null))return;let p=profile(answers),top=rank(p).slice(0,5);app.innerHTML=`<h1>I tuoi sport</h1><p>Indice sperimentale di somiglianza tra le tue preferenze e l'esperienza sportiva. Non è una probabilità di successo.</p>${top.map((s,i)=>{let match=dims.map((d,j)=>({d,j})).filter(x=>p[x.j]>=3.5&&s.v[x.j]>=4).sort((a,b)=>Math.abs(p[a.j]-s.v[a.j])-Math.abs(p[b.j]-s.v[b.j])).slice(0,3);let gap=dims.map((d,j)=>({d,j,g:Math.abs(p[j]-s.v[j])})).sort((a,b)=>b.g-a.g)[0];return `<section><small>0${i+1}</small><span class="score">${Math.round(s.score)}%</span><h2>${s.name}</h2><div class="bar"><i style="width:${s.score}%"></i></div><p>${match.length?'Affinità: '+match.map(x=>x.d).join(', '):'Compatibilità complessiva del profilo.'}</p><p class="muted">Aspetto da valutare: ${gap.d} (tu ${p[gap.j].toFixed(1)}/5, sport ${s.v[gap.j]}/5).</p><label>Lo proveresti?<select onchange="feedback['${s.id}']=this.value"><option value="">Seleziona</option>${['Sì','Forse','No','Lo pratico già'].map(v=>`<option ${feedback[s.id]===v?'selected':''}>${v}</option>`).join('')}</select></label></section>`}).join('')}<section><h2>Il tuo profilo</h2>${dims.map((d,i)=>`<p>${d} <b class="score">${p[i].toFixed(1)}/5</b></p><div class="bar"><i style="width:${(p[i]-1)*25}%"></i></div>`).join('')}</section><section><h2>Aiutaci a migliorare</h2><label>Fascia di età (facoltativa)<select id="age"><option value="">Non indicata</option><option>14–17</option><option>18–29</option><option>30–49</option><option>50–64</option><option>65+</option></select></label><p><label>Esperienza sportiva<select id="experience"><option value="">Non indicata</option><option>Mai praticato</option><option>Non pratico attualmente</option><option>Pratico regolarmente</option></select></label></p><button onclick="exportData()">Esporta risultati e feedback</button><p class="muted">Il file JSON non contiene nome o email. Condividilo solo volontariamente; per i minorenni coinvolgere un genitore o tutore.</p><button class="secondary" onclick="home()">Nuovo test</button></section>`}
+function exportData(){let p=profile(answers);let data={version:'alpha-0.1',age:document.getElementById('age').value,experience:document.getElementById('experience').value,answers,profile:p,ranking:rank(p).map(s=>({id:s.id,name:s.name,score:s.score})),feedback};let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='sport-match-feedback.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+if(questions.length!==80||sports.length!==31||sports.some(s=>s.v.length!==16||s.v.some(v=>v<1||v>5)))throw Error('Database non valido');home();
+</script></html>
